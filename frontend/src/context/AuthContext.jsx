@@ -56,6 +56,7 @@ export function AuthProvider({ children }) {
     user, ready, logout,
     login: (body) => authenticate('/auth/login', body),
     register: (body) => authenticate('/auth/register', body),
+    adminRegister: (body) => authenticate('/auth/admin-register', body),
   }), [user, ready, logout, authenticate])
 
   if (startError) {

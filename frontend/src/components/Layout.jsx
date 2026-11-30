@@ -16,12 +16,12 @@ const LINKS = {
     { to: '/notifications', label: 'Notifications', Icon: Bell },
   ],
   admin: [
-    { to: '/admin', label: 'Dashboard', Icon: LayoutDashboard, end: true },
-    { to: '/admin/complaints', label: 'All complaints', Icon: ClipboardList },
-    { to: '/admin/analytics', label: 'Analytics', Icon: ChartColumn },
-    { to: '/admin/staff', label: 'Maintenance staff', Icon: Users },
-    { to: '/admin/notifications', label: 'Notifications', Icon: Bell },
-  ],
+  { to: '/admin', label: 'Overview', Icon: LayoutDashboard, end: true },
+  { to: '/admin/complaints', label: 'Manage Complaints', Icon: ClipboardList },
+  { to: '/admin/analytics', label: 'Reports & Analytics', Icon: ChartColumn },
+  { to: '/admin/staff', label: 'Staff Management', Icon: Users },
+  { to: '/admin/notifications', label: 'Notifications', Icon: Bell },
+],
 }
 
 const CONNECTION = {

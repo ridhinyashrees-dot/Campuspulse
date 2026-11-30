@@ -1,0 +1,242 @@
+/* =====================================
+   CAMPUSPULSE - PREMIUM DASHBOARD THEME
+===================================== */
+
+:root {
+  --primary: #4f46e5;
+  --secondary: #0ea5e9;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #f43f5e;
+  --purple: #8b5cf6;
+}
+
+/* Page Background */
+html,
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at 5% 5%, #dbeafe 0%, transparent 30%),
+    radial-gradient(circle at 95% 10%, #ede9fe 0%, transparent 30%),
+    radial-gradient(circle at 80% 95%, #ccfbf1 0%, transparent 30%),
+    #f5f7ff !important;
+}
+
+/* Main Dashboard */
+main {
+  background: transparent;
+}
+
+main h1 {
+  color: #172554;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+main h2 {
+  color: #26365b;
+}
+
+/* Dashboard Cards */
+.card {
+  border: 1px solid #e0e7ff;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #f8faff);
+  box-shadow: 0 6px 22px rgba(51, 65, 120, 0.07);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(51, 65, 120, 0.12);
+  border-color: #c7d2fe;
+}
+
+/* Statistics Cards */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  right: -35px;
+  bottom: -45px;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+.stat-card-indigo {
+  background: linear-gradient(135deg, #eef2ff, #c7d2fe);
+  border-left: 5px solid #6366f1;
+}
+
+.stat-card-blue {
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+  border-left: 5px solid #0ea5e9;
+}
+
+.stat-card-emerald {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  border-left: 5px solid #10b981;
+}
+
+.stat-card-amber {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border-left: 5px solid #f59e0b;
+}
+
+.stat-card-rose {
+  background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+  border-left: 5px solid #f43f5e;
+}
+
+/* Statistic Numbers */
+.stat-card p.text-3xl {
+  color: #172554;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* Sidebar */
+aside.fixed {
+  background: linear-gradient(
+    180deg,
+    #172554 0%,
+    #312e81 55%,
+    #1e1b4b 100%
+  ) !important;
+  box-shadow: 8px 0 25px rgba(30, 27, 75, 0.15);
+}
+
+aside nav a {
+  border-radius: 12px;
+  transition: all 0.25s ease;
+}
+
+aside nav a[aria-current="page"] {
+  background: linear-gradient(110deg, #6366f1, #4f46e5) !important;
+  box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+}
+
+aside nav a:not([aria-current="page"]):hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Top Navigation */
+header.sticky {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #e0e7ff;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1, #4338ca);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 5px 14px rgba(79, 70, 229, 0.2);
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4f46e5, #3730a3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.3);
+}
+
+.btn-ghost {
+  border-radius: 12px;
+  transition: all 0.25s ease;
+}
+
+/* Input Fields */
+.input {
+  border: 1px solid #dbe3f0;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: all 0.25s ease;
+}
+
+.input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.13);
+}
+
+/* Tables */
+main table {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+main th {
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 14px;
+}
+
+main td {
+  padding: 13px;
+  border-bottom: 1px solid #edf0f7;
+}
+
+main tr:hover td {
+  background: #f5f7ff;
+}
+
+/* Chart Panels */
+main .recharts-wrapper {
+  padding: 8px;
+}
+
+/* Links */
+main a {
+  transition: color 0.2s ease;
+}
+
+main a:hover {
+  color: #4f46e5;
+}
+
+/* Smooth Animations */
+.animate-in {
+  animation: dashboardEntry 0.4s ease both;
+}
+
+@keyframes dashboardEntry {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+  .card {
+    border-radius: 15px;
+  }
+
+  .stat-card {
+    border-radius: 15px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

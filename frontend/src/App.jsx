@@ -5,6 +5,7 @@ import { useAuth } from './context/AuthContext.jsx'
 import { LiveProvider } from './context/LiveContext.jsx'
 import { homeFor } from './lib/format.js'
 import AdminDashboard from './pages/AdminDashboard.jsx'
+import AdminRegister from './pages/AdminRegister.jsx'
 import Analytics from './pages/Analytics.jsx'
 import ComplaintDetail from './pages/ComplaintDetail.jsx'
 import Complaints from './pages/Complaints.jsx'
@@ -47,7 +48,8 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Navigate to={user ? homeFor(user) : '/login'} replace />} />
       <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
-      <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
+<Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
+<Route path="/admin-register" element={<GuestOnly><AdminRegister /></GuestOnly>} />
 
       <Route element={<RequireRole role="student" />}>
         <Route path="/dashboard" element={<StudentDashboard />} />

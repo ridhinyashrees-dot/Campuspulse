@@ -1,5 +1,6 @@
+import os
+import secrets
 import sqlite3
-
 from flask import Blueprint, current_app, g, jsonify, request
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -42,7 +43,64 @@ def register():
     user = get_db().execute("SELECT * FROM Users WHERE id = ?", (cursor.lastrowid,)).fetchone()
     return jsonify(token=create_token(user["id"]), user=serialize_user(user)), 201
 
+@bp.post("/admin-register")
+def admin_register():
+    """Create an admin account only with the configured invitation code."""
+    v = Validator(json_body())
 
+    name = v.text("name", "Full name", 2, 80)
+    email = v.email()
+    password = v.new_password()
+    invitation_code = v.text(
+        "invitation_code", "Invitation code", 8, 128
+    )
+
+    v.check()
+
+    expected_code = os.environ.get("ADMIN_INVITE_CODE")
+
+    if not expected_code:
+        raise ApiError("Admin registration is not configured.", 503)
+
+    throttle = current_app.extensions["login_throttle"]
+    key = (request.remote_addr, "admin-registration")
+    throttle.check(key)
+
+    if not secrets.compare_digest(invitation_code, expected_code):
+        throttle.fail(key)
+        raise ApiError("Invalid invitation code.", 403)
+
+    try:
+        with transaction() as conn:
+            cursor = conn.execute(
+                "INSERT INTO Users "
+                "(name, email, password_hash, role, created_at) "
+                "VALUES (?, ?, ?, 'admin', ?)",
+                (
+                    name,
+                    email,
+                    generate_password_hash(password),
+                    utcnow()
+                )
+            )
+    except sqlite3.IntegrityError:
+        raise ApiError(
+            "That email is already registered.",
+            409,
+            {"email": "Already registered."}
+        )
+
+    throttle.reset(key)
+
+    user = get_db().execute(
+        "SELECT * FROM Users WHERE id = ?",
+        (cursor.lastrowid,)
+    ).fetchone()
+
+    return jsonify(
+        token=create_token(user["id"]),
+        user=serialize_user(user)
+    ), 201
 @bp.post("/login")
 def login():
     v = Validator(json_body())

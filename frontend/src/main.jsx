@@ -6,7 +6,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { ToastProvider } from './context/ToastContext.jsx'
 import './index.css'
-
+import "./components/dashboard-theme.css";
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ErrorBoundary>
