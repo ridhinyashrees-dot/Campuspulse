@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
-from flask import Blueprint, g, jsonify
+from flask import Blueprint, g, jsonify,request
 
 from ..auth import login_required
 from ..constants import CLOSED_STATUSES, HOTSPOT_THRESHOLD, PRIORITIES, STATUSES
@@ -123,7 +123,42 @@ def update_complaint(complaint_id):
     return jsonify(complaint=complaint_detail(updated))
 
 
-@bp.get("/staff")
+@bp.route("/staff", methods=["POST"])
+@login_required("admin")
+def create_staff():
+    data = json_body()
+    v = Validator(data)
+
+    name = v.text("name", "Full name", 2, 80)
+    email = v.email()
+    department = v.text("department", "Department", 2, 80)
+
+    v.check()
+
+    try:
+        with transaction() as conn:
+            cursor = conn.execute(
+                """
+                INSERT INTO Users
+                (name, email, password_hash, role, department, created_at)
+                VALUES (?, ?, NULL, 'staff', ?, ?)
+                """,
+                (name, email, department, utcnow())
+            )
+    except sqlite3.IntegrityError:
+        raise ApiError(
+            "This email is already registered.",
+            409,
+            {"email": "Email already exists."}
+        )
+
+    return jsonify(
+        message="Staff member added successfully.",
+        id=cursor.lastrowid
+    ), 201
+
+
+@bp.route("/staff", methods=["GET"])
 @login_required("admin")
 def staff_list():
     rows = get_db().execute(
@@ -133,13 +168,15 @@ def staff_list():
                COALESCE(SUM(c.status = 'Resolved'), 0) AS resolved,
                COUNT(c.id) AS total
         FROM Users u
-        LEFT JOIN StaffAssignments a ON a.staff_id = u.id AND a.unassigned_at IS NULL
+        LEFT JOIN StaffAssignments a
+            ON a.staff_id = u.id AND a.unassigned_at IS NULL
         LEFT JOIN Complaints c ON c.id = a.complaint_id
         WHERE u.role = 'staff'
         GROUP BY u.id ORDER BY u.name
-        """).fetchall()
-    return jsonify(items=[dict(r) for r in rows])
+        """
+    ).fetchall()
 
+    return jsonify(items=[dict(r) for r in rows])
 
 @bp.get("/analytics")
 @login_required("admin")
